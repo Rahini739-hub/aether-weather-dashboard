@@ -644,7 +644,7 @@ export default function App() {
                         }
                         className="liquid-metal-dark-btn px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        {forecastMode === 'hourly' ? 'View 5-Day Outlook' : 'View Hourly Timeline'}
+                        {forecastMode === 'hourly' ? 'View 7-Day Outlook' : 'View Hourly Timeline'}
                       </button>
                     </div>
 
@@ -857,16 +857,16 @@ export default function App() {
           </aside>
         </main>
 
-        {/* Bottom Hourly Forecast Arrangement (with 5-Day Forecast toggle) */}
+        {/* Bottom Hourly Forecast Arrangement (with 7-Day Forecast toggle) */}
         <section
           ref={forecastSectionRef}
-          aria-label="Hourly and 5-Day Weather Forecast"
+          aria-label="Hourly and 7-Day Weather Forecast"
           className="aether-glass rounded-[28px] p-4 sm:p-5 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <h2 className="font-display text-base sm:text-lg font-semibold tracking-[-0.015em] text-white">
-                {forecastMode === 'hourly' ? 'Hourly Forecast' : 'Five-Day Forecast'}
+                {forecastMode === 'hourly' ? 'Hourly Forecast' : 'Seven-Day Forecast'}
               </h2>
               {activeHour && forecastMode === 'hourly' && (
                 <span className="hidden sm:inline text-xs text-slate-200/80 tabular-nums">
@@ -902,7 +902,7 @@ export default function App() {
                     : 'text-slate-200/85 hover:text-white transition-colors'
                 }`}
               >
-                5-Day
+                7-Day
               </button>
             </div>
           </div>
@@ -945,8 +945,8 @@ export default function App() {
                   })}
             </div>
           ) : (
-            /* 5-Day Extended Forecast Grid */
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            /* 7-Day Extended Forecast Grid */
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
               {weather?.daily.map((day) => {
                 const span = weeklyRange.max - weeklyRange.min;
                 const leftPct = ((day.tempMin - weeklyRange.min) / span) * 100;
@@ -993,6 +993,19 @@ export default function App() {
             </div>
           )}
         </section>
+
+        {/* Quiet Footer with Open-Meteo Attribution */}
+        <footer className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-slate-200/70">
+          <span>AETHER Atmospheric Dashboard</span>
+          <a
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors underline underline-offset-4 decoration-white/30"
+          >
+            Weather data by Open-Meteo
+          </a>
+        </footer>
       </div>
     </div>
   );

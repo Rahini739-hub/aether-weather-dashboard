@@ -15,7 +15,7 @@ interface FloatingNavProps {
 
 const NAV_ITEMS: Array<{id: NavSection; label: string; icon: React.ComponentType<{className?: string}>}> = [
   {id: 'overview', label: 'Weather Overview', icon: Compass},
-  {id: 'forecast', label: '5-Day Forecast', icon: CalendarDays},
+  {id: 'forecast', label: '7-Day Forecast', icon: CalendarDays},
   {id: 'atmosphere', label: 'Atmosphere & Wind', icon: Wind},
   {id: 'locations', label: 'Saved Locations', icon: MapPin},
 ];

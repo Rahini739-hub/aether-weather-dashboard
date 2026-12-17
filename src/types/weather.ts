@@ -45,7 +45,7 @@ export interface DailyForecastItem {
 }
 
 export interface WeatherDashboardData {
-  provider: 'openweather' | 'open-meteo';
+  provider: 'open-meteo';
   units: TemperatureUnit;
   location: {
     name: string;
