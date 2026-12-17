@@ -1,0 +1,6 @@
+{
+  "name": "AETHER",
+  "description": "AETHER atmospheric weather dashboard with live forecasts, floating glass navigation, Telma typography, and liquid metal controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

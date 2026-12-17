@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --aether-teal: #17363c;
+    --aether-sky: #8fb4c4;
+    --aether-mist: #a7b4ba;
+    --aether-green: #2c4a38;
+    --aether-glass: rgba(11, 22, 26, 0.52);
+    --aether-glass-strong: rgba(9, 18, 22, 0.68);
+    --aether-border: rgba(255, 255, 255, 0.16);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-body);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    background-color: #0b191d;
+    color: #f4f7f8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input {
+    font-family: var(--font-body);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Translucent Charcoal Glass Surfaces */
+.aether-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(14, 27, 32, 0.62) 0%,
+    rgba(10, 20, 24, 0.46) 55%,
+    rgba(18, 34, 38, 0.52) 100%
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  box-shadow:
+    0 20px 50px rgba(4, 10, 14, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.aether-glass-soft {
+  background: linear-gradient(
+    150deg,
+    rgba(13, 25, 30, 0.54) 0%,
+    rgba(9, 18, 22, 0.38) 100%
+  );
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 12px 32px rgba(4, 10, 14, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.aether-glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 26, 30, 0.66) 0%,
+    rgba(8, 17, 21, 0.56) 100%
+  );
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 24px 48px rgba(3, 9, 12, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Liquid Metal Chrome & Silver Buttons */
+.liquid-metal-btn {
+  position: relative;
+  overflow: hidden;
+  color: #0b161a;
+  font-weight: 600;
+  background: linear-gradient(
+    135deg,
+    #f8fafc 0%,
+    #cbd5e1 18%,
+    #eef2f6 38%,
+    #8292a2 58%,
+    #dde5ed 78%,
+    #a5b4c3 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 22px rgba(3, 10, 14, 0.42),
+    0 2px 6px rgba(255, 255, 255, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 4px rgba(30, 41, 59, 0.42);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-metal-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.72) 45%,
+    rgba(255, 255, 255, 0.15) 55%,
+    transparent 80%
+  );
+  transform: translateX(-115%);
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.liquid-metal-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 28px rgba(3, 10, 14, 0.5),
+    0 0 18px rgba(226, 232, 240, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(30, 41, 59, 0.45);
+}
+
+.liquid-metal-btn:hover::before {
+  transform: translateX(115%);
+}
+
+.liquid-metal-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow:
+    0 4px 12px rgba(3, 10, 14, 0.4),
+    inset 0 2px 5px rgba(15, 23, 42, 0.45);
+}
+
+.liquid-metal-dark-btn {
+  position: relative;
+  overflow: hidden;
+  color: #f1f5f9;
+  font-weight: 500;
+  background: linear-gradient(
+    145deg,
+    rgba(203, 213, 225, 0.28) 0%,
+    rgba(71, 85, 105, 0.42) 42%,
+    rgba(30, 41, 59, 0.65) 70%,
+    rgba(148, 163, 184, 0.32) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 6px 18px rgba(3, 9, 12, 0.36),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(2, 6, 23, 0.55);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-metal-dark-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 10px 24px rgba(3, 9, 12, 0.48),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 4px rgba(2, 6, 23, 0.6);
+}
+
+.liquid-metal-dark-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Subtle Atmospheric Cloud Drift */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(4%, -1.2%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes cloudDriftMist {
+  0% {
+    transform: translate3d(3%, 0.5%, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(-3%, -0.5%, 0);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(3%, 0.5%, 0);
+    opacity: 0.28;
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 38s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloud-mist {
+  animation: cloudDriftMist 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-mist {
+    animation: none;
+  }
+  .liquid-metal-btn::before {
+    display: none;
+  }
+}
+
+/* Custom subtle scrollbars for hourly strip */
+.aether-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.aether-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.aether-scroll::-webkit-scrollbar-thumb {
+  background: rgba(226, 232, 240, 0.26);
+  border-radius: 999px;
+}
+
+.aether-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 232, 240, 0.42);
+}
